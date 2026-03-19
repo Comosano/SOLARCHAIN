@@ -1,0 +1,53 @@
+-- cabal.project
+-- Fija las versiones de plutus-apps para reproducibilidad.
+-- Usa el commit que corresponde a plutus-apps v1.2.0 (compatible Cardano node 8.x)
+
+packages: .
+
+-- ─── Source repositorios Plutus ────────────────────────────────────────────
+source-repository-package
+  type:     git
+  location: https://github.com/input-output-hk/plutus-apps
+  tag:      v1.2.0
+  subdir:
+    plutus-contract
+    plutus-ledger
+    plutus-ledger-constraints
+    plutus-script-utils
+    plutus-tx-constraints
+
+source-repository-package
+  type:     git
+  location: https://github.com/input-output-hk/plutus
+  tag:      1.6.0.0
+  subdir:
+    plutus-core
+    plutus-ledger-api
+    plutus-tx
+    plutus-tx-plugin
+    prettyprinter-configurable
+
+source-repository-package
+  type:     git
+  location: https://github.com/input-output-hk/cardano-node
+  tag:      8.7.3
+  subdir:
+    cardano-api
+
+-- ─── Overrides necesarios ──────────────────────────────────────────────────
+allow-newer:
+    *:base
+  , *:aeson
+  , *:bytestring
+
+-- Usar caches de Nix si está disponible (acelera mucho el build)
+-- Si no tenés Nix, commentear estas líneas:
+-- with-compiler: ghc-9.2.8
+
+-- ─── Opciones de optimización ─────────────────────────────────────────────
+package plutus-tx-plugin
+  ghc-options: -Wmissing-export-lists
+
+package solarchain
+  -- Activar para ver errores de compilación detallados de Plutus
+  -- ghc-options: -ddump-splices

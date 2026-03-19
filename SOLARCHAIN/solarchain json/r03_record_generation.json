@@ -1,0 +1,13 @@
+{
+  "_comment": "DividendDistributor — RecordGeneration",
+  "_uso": "Oracle relay actualiza kWh acumulados del mes. Ejecutar diariamente.",
+  "_nota": "ugKWh1000 SIEMPRE crece (es acumulado). Nunca puede bajar.",
+
+  "constructor": 0,
+  "fields": [
+    { "_field": "rgKWh1000 — kWh acumulados en el mes x1000. Ej día 15: 10800 kWh → 10800000",
+      "int": 10800000 },
+    { "_field": "rgTimestamp — timestamp POSIX ms del sensor",
+      "int": 1742001234567 }
+  ]
+}

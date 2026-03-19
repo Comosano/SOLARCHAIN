@@ -1,0 +1,15 @@
+{
+  "_comment": "SolarChainToken — UpdatePythPrices",
+  "_uso": "Oracle relay actualiza precios Pyth en el contrato. Ejecutar cada ~1 hora.",
+  "_frecuencia": "El relay lo corre automáticamente con un cron job off-chain",
+
+  "constructor": 3,
+  "fields": [
+    { "_field": "upPriceElecCents — precio electricidad ARS/kWh x100. Ej: 30000 = $300",
+      "int": 30000 },
+    { "_field": "upPriceArsUsd — tipo de cambio ARS/USD x100. Ej: 2250 = $22.50",
+      "int": 2250 },
+    { "_field": "upTimestamp — timestamp POSIX ms del dato Pyth (REEMPLAZAR con valor actual)",
+      "int": 1742001234567 }
+  ]
+}

@@ -1,0 +1,92 @@
+cabal-version:      3.0
+name:               solarchain
+version:            0.1.0.0
+synopsis:           Solar energy tokenization on Cardano — Buildathon 2026
+description:
+  SolarChain tokeniza la generación solar de edificios residenciales en CABA
+  y distribuye dividendos automáticamente usando smart contracts Plutus y
+  datos en tiempo real de Pyth Network.
+author:             SolarChain Team
+maintainer:         team@solarchain.io
+license:            Apache-2.0
+build-type:         Simple
+extra-source-files: README.md
+
+-- Plutus requires GHC 9.2.x (plutus-apps v1.2.0)
+
+common common-lang
+  ghc-options:
+    -Wall
+    -Wcompat
+    -Widentities
+    -Wincomplete-record-updates
+    -Wincomplete-uni-patterns
+    -Wmissing-export-lists
+    -Wmissing-home-modules
+    -Wpartial-fields
+    -Wredundant-constraints
+    -fobject-code
+    -fno-ignore-interface-pragmas
+    -fno-omit-interface-pragmas
+    -fno-strictness
+    -fno-spec-constr
+    -fno-specialise
+  default-language: Haskell2010
+  default-extensions:
+    ExplicitForAll
+    ScopedTypeVariables
+    DeriveGeneric
+    StandaloneDeriving
+    DeriveLift
+    GeneralizedNewtypeDeriving
+    DeriveFunctor
+    DeriveFoldable
+    DeriveTraversable
+
+-- ─── Librería principal ────────────────────────────────────────────────────
+library
+  import:          common-lang
+  exposed-modules:
+    SolarChainToken
+    EnergyOracle
+    DividendDistributor
+    SecondaryMarket
+  hs-source-dirs:  src
+  build-depends:
+      base               >= 4.9   && < 5
+    , aeson
+    , bytestring
+    , plutus-core        >= 1.0.0
+    , plutus-ledger
+    , plutus-ledger-api  >= 1.0.0
+    , plutus-script-utils
+    , plutus-tx          >= 1.0.0
+    , plutus-tx-plugin   >= 1.0.0
+
+-- ─── Suite de tests ────────────────────────────────────────────────────────
+test-suite solarchain-test
+  import:         common-lang
+  type:           exitcode-stdio-1.0
+  main-is:        Tests.hs
+  hs-source-dirs: test
+  build-depends:
+      base
+    , solarchain
+    , plutus-tx
+    , plutus-ledger-api
+
+-- ─── Script de deployment ──────────────────────────────────────────────────
+executable solarchain-deploy
+  import:         common-lang
+  main-is:        Deploy.hs
+  hs-source-dirs: scripts
+  build-depends:
+      base
+    , solarchain
+    , plutus-tx
+    , plutus-ledger
+    , plutus-ledger-api
+    , cardano-api
+    , aeson
+    , bytestring
+    , filepath

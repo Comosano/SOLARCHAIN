@@ -1,0 +1,16 @@
+{
+  "_comment": "DividendDistributor — ClaimDividend",
+  "_uso": "Cada holder cobra su dividendo. El contrato verifica que tiene los tokens.",
+  "_cuando": "Después de ClosePeriod. El batch debe estar en estado BatchPending.",
+  "_automatizable": "El oracle relay puede disparar esto por todos los holders a la vez.",
+
+  "constructor": 2,
+  "fields": [
+    { "_field": "cdHolder — PubKeyHash del depto que cobra (debe firmar la tx)",
+      "bytes": "DEPTO_101_PUBKEY_HASH_HEX" },
+    { "_field": "cdTokenAmount — tokens que tiene el depto (verificado off-chain antes)",
+      "int": 50000 },
+    { "_field": "cdBatchId — debe coincidir con el batch activo (202603 = marzo 2026)",
+      "int": 202603 }
+  ]
+}

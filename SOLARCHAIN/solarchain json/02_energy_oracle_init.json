@@ -1,0 +1,74 @@
+{
+  "_comment": "EnergyOracle — Datum de inicialización con feeds Pyth en valores base",
+  "_nota": "Los feeds se actualizarán automáticamente por el oracle relay cada minuto",
+
+  "constructor": 0,
+  "fields": [
+
+    { "_field": "odFeedArsUsd — ARS/USD inicial: $22.50 (se actualiza con Pyth)",
+      "constructor": 0,
+      "fields": [
+        { "_field": "fsId = FeedArsUsd",
+          "constructor": 0, "fields": [] },
+        { "_field": "fsPriceCents — $22.50 x100 = 2250",
+          "int": 2250 },
+        { "_field": "fsConfidencePPM — 0.08% = 800 PPM",
+          "int": 800 },
+        { "_field": "fsPublishTimeMs — timestamp inicial",
+          "int": 1742000000000 },
+        { "_field": "fsOnChainTimeMs",
+          "int": 1742000000000 },
+        { "_field": "fsExponent — Pyth usa -2 para ARS/USD",
+          "int": -2 }
+      ]
+    },
+
+    { "_field": "odFeedElecArs — Electricidad inicial: $300 ARS/kWh",
+      "constructor": 0,
+      "fields": [
+        { "_field": "fsId = FeedElecArs",
+          "constructor": 1, "fields": [] },
+        { "_field": "fsPriceCents — $300 ARS/kWh x100 = 30000",
+          "int": 30000 },
+        { "_field": "fsConfidencePPM — 0.5% = 5000 PPM",
+          "int": 5000 },
+        { "_field": "fsPublishTimeMs",
+          "int": 1742000000000 },
+        { "_field": "fsOnChainTimeMs",
+          "int": 1742000000000 },
+        { "_field": "fsExponent",
+          "int": -2 }
+      ]
+    },
+
+    { "_field": "odFeedInflacion — Inflación inicial: 250% anual (INDEC)",
+      "constructor": 0,
+      "fields": [
+        { "_field": "fsId = FeedInflacionArs",
+          "constructor": 2, "fields": [] },
+        { "_field": "fsPriceCents — 250% x100 = 25000",
+          "int": 25000 },
+        { "_field": "fsConfidencePPM — 3% = 30000 PPM (inflación menos precisa)",
+          "int": 30000 },
+        { "_field": "fsPublishTimeMs",
+          "int": 1742000000000 },
+        { "_field": "fsOnChainTimeMs",
+          "int": 1742000000000 },
+        { "_field": "fsExponent",
+          "int": -2 }
+      ]
+    },
+
+    { "_field": "odAuthorizedRelayer — PubKeyHash del oracle relay",
+      "bytes": "RELAYER_PUBKEY_HASH_HEX_AQUI" },
+
+    { "_field": "odOwner",
+      "bytes": "OWNER_PUBKEY_HASH_HEX_AQUI" },
+
+    { "_field": "odUpdateCount — empieza en 0",
+      "int": 0 },
+
+    { "_field": "odIsPaused — false",
+      "constructor": 1, "fields": [] }
+  ]
+}

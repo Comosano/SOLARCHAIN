@@ -1,0 +1,38 @@
+{
+  "_comment": "SecondaryMarket — Datum de inicialización",
+  "_antimanipulacion": "Precio de órdenes no puede desviarse >50% del oracle. Fee 2% protocolo.",
+
+  "constructor": 0,
+  "fields": [
+
+    { "_field": "mdBuildingId",
+      "bytes": "50414c4552454d4f2d303031" },
+
+    { "_field": "mdOrders — lista vacía al inicio",
+      "list": [] },
+
+    { "_field": "mdOraclePriceCents — precio inicial token: $2100 ARS x100",
+      "int": 210000 },
+
+    { "_field": "mdOracleUpdateMs — timestamp deploy",
+      "int": 1742000000000 },
+
+    { "_field": "mdTotalVolumeCents — volumen acumulado (empieza en 0)",
+      "int": 0 },
+
+    { "_field": "mdTotalTrades",
+      "int": 0 },
+
+    { "_field": "mdOwner — recibe el 2% de fee",
+      "bytes": "OWNER_PUBKEY_HASH_HEX_AQUI" },
+
+    { "_field": "mdFeeRelayer — actualiza precio oracle del mercado",
+      "bytes": "RELAYER_PUBKEY_HASH_HEX_AQUI" },
+
+    { "_field": "mdMaxOrdersActive — máximo 50 órdenes abiertas simultáneas",
+      "int": 50 },
+
+    { "_field": "mdIsActive — mercado activo",
+      "constructor": 0, "fields": [] }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "_comment": "SolarChainToken — IssueTokens",
+  "_uso": "Owner emite tokens a un depto después de que paga su inversión",
+  "_cmd": "cardano-cli transaction build ... --tx-in-redeemer-file redeemer_issue_tokens.json",
+
+  "constructor": 0,
+  "fields": [
+    { "_field": "irAmount — tokens a emitir para este depto",
+      "int": 50000 },
+    { "_field": "irRecipient — PubKeyHash del depto (Depto 101 ejemplo)",
+      "bytes": "DEPTO_101_PUBKEY_HASH_HEX" }
+  ]
+}

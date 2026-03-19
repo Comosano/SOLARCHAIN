@@ -1,0 +1,31 @@
+{
+  "_comment": "SecondaryMarket — PlaceSellOrder",
+  "_uso": "Un depto pone en venta sus tokens SOLAR en el mercado P2P.",
+  "_precio": "El precio debe estar dentro del 50% del oracle. Oracle inicial: $2100 ARS/token",
+  "_rango_valido": "$1050 – $3150 ARS por token (con oracle en $2100)",
+
+  "constructor": 0,
+  "fields": [
+    { "_field": "La orden completa como SellOrder",
+      "constructor": 0,
+      "fields": [
+        { "_field": "soOrderId — ID único (generar off-chain con timestamp)",
+          "int": 1742001000 },
+        { "_field": "soSeller — PubKeyHash del depto que vende (debe firmar la tx)",
+          "bytes": "DEPTO_301_PUBKEY_HASH_HEX" },
+        { "_field": "soTokenAmount — cuántos tokens vende. Mínimo 1000.",
+          "int": 25000 },
+        { "_field": "soPricePerTokenCents — $2200 ARS/token x100 = 220000 (+4.7% sobre oracle)",
+          "int": 220000 },
+        { "_field": "soCreatedMs — timestamp de creación",
+          "int": 1742001000000 },
+        { "_field": "soExpiresMs — expira en 7 días (604800000 ms después)",
+          "int": 1742605800000 },
+        { "_field": "soStatus = OrderActive",
+          "constructor": 0, "fields": [] },
+        { "_field": "soMinBuyAmount — mínimo de compra: 1000 tokens",
+          "int": 1000 }
+      ]
+    }
+  ]
+}

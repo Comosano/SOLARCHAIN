@@ -1,0 +1,46 @@
+{
+  "_comment": "DividendDistributor — ClosePeriod",
+  "_uso": "Owner cierra el período mensual. Requiere feeds Pyth frescos (< 5 min).",
+  "_cuando": "Día 30 de cada mes. El smart contract calcula dividendos automáticamente.",
+  "_resultado": "BatchOpen → BatchPending. Holders pueden hacer claim.",
+
+  "constructor": 1,
+  "fields": [
+
+    { "_field": "cpElecFeed — Feed de electricidad de Pyth al momento del cierre",
+      "constructor": 0,
+      "fields": [
+        { "_field": "fsId = FeedElecArs",
+          "constructor": 1, "fields": [] },
+        { "_field": "fsPriceCents — precio al cierre del mes. Ej: 31500 = $315 ARS/kWh",
+          "int": 31500 },
+        { "_field": "fsConfidencePPM — debe ser < 15000 (< 1.5%)",
+          "int": 4800 },
+        { "_field": "fsPublishTimeMs — timestamp Pyth (< 5 min antes del bloque)",
+          "int": 1742592000000 },
+        { "_field": "fsOnChainTimeMs",
+          "int": 1742592000000 },
+        { "_field": "fsExponent",
+          "int": -2 }
+      ]
+    },
+
+    { "_field": "cpArsUsd — Feed ARS/USD de Pyth al cierre",
+      "constructor": 0,
+      "fields": [
+        { "_field": "fsId = FeedArsUsd",
+          "constructor": 0, "fields": [] },
+        { "_field": "fsPriceCents — tipo de cambio al cierre. Ej: 2380 = $23.80",
+          "int": 2380 },
+        { "_field": "fsConfidencePPM",
+          "int": 750 },
+        { "_field": "fsPublishTimeMs",
+          "int": 1742592000000 },
+        { "_field": "fsOnChainTimeMs",
+          "int": 1742592000000 },
+        { "_field": "fsExponent",
+          "int": -2 }
+      ]
+    }
+  ]
+}

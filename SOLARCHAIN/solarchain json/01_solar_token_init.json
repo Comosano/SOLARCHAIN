@@ -1,0 +1,61 @@
+{
+  "_comment": "SolarChainToken — Datum de inicialización",
+  "_edificio": "La Torre — Palermo, CABA",
+  "_buildathon": "Cardano + Pyth Network, Buenos Aires Marzo 2026",
+
+  "constructor": 0,
+  "fields": [
+
+    { "_field": "sdBuildingId",
+      "bytes": "50414c4552454d4f2d303031" },
+
+    { "_field": "sdBuildingAddress",
+      "bytes": "41762e20536174612046652033353030202c2050616c65726d6f2c20434142412c20417267656e74696e61" },
+
+    { "_field": "sdFloorCount",
+      "int": 10 },
+
+    { "_field": "sdUnitCount",
+      "int": 20 },
+
+    { "_field": "sdCapacityWatts — 15kW instalados",
+      "int": 15000 },
+
+    { "_field": "sdInstallDateMs — 2026-03-15 00:00:00 UTC",
+      "int": 1742000000000 },
+
+    { "_field": "sdCurrentGenWatts — empieza en 0, oracle actualiza",
+      "int": 0 },
+
+    { "_field": "sdMonthlyGenKWh — kWh x1000, empieza en 0",
+      "int": 0 },
+
+    { "_field": "sdLastSensorUpdateMs — timestamp de deploy",
+      "int": 1742000000000 },
+
+    { "_field": "sdPriceArsPerKWhCents — $300 ARS/kWh x100",
+      "int": 30000 },
+
+    { "_field": "sdPriceArsUsdCents — $22.50 ARS/USD x100",
+      "int": 2250 },
+
+    { "_field": "sdLastPythUpdateMs — timestamp de deploy",
+      "int": 1742000000000 },
+
+    { "_field": "sdTotalTokenSupply — empieza en 0, se va emitiendo",
+      "int": 0 },
+
+    { "_field": "sdTokensReserved — 0 en reserva inicialmente",
+      "int": 0 },
+
+    { "_field": "sdOwner — reemplazar con tu PubKeyHash real",
+      "bytes": "OWNER_PUBKEY_HASH_HEX_AQUI" },
+
+    { "_field": "sdOracleRelayer — reemplazar con PubKeyHash del relay",
+      "bytes": "RELAYER_PUBKEY_HASH_HEX_AQUI" },
+
+    { "_field": "sdPaused — false, contrato activo",
+      "constructor": 1,
+      "fields": [] }
+  ]
+}
